@@ -1,5 +1,9 @@
 package com.funny.game.controller;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * 콘솔 게임의 실제 핵심 로직을 담당하는 컨트롤러 클래스.
  * 각 메소드 상단의 주석(요구사항, 파라미터, 반환값)을 참고하여 구현하세요.
@@ -23,7 +27,13 @@ public class GameController {
 	 */
 	public int[] generateBaseballAnswer() {
 		// TODO: 중복 없는 1~9 사이의 숫자 3개를 생성하여 반환하세요.
-		return null;
+		int[] balls = new int[3];
+		
+		for (int i=0; i<balls.length; i++) {
+			balls[i] = (int)(Math.random() * 9 + 1);
+		}
+				
+		return balls;
 	}
 
 	/**
@@ -42,7 +52,23 @@ public class GameController {
 	 */
 	public int[] judgeBaseball(int[] answer, int[] guess) {
 		// TODO: 스트라이크와 볼 개수를 계산하여 {strike, ball} 배열로 반환하세요.
-		return null;
+		if (answer == null || guess == null) return null;
+		if (answer.length != guess.length) return null;
+		
+		
+		int[] result = new int[2];
+		
+		for (int i=0; i<guess.length; i++) {
+			for(int j=0; j<answer.length; j++) {
+				if (guess[i] == answer[j]) {
+					if (i == j) result[0]++;
+					else result[1]++;
+					break;
+				}
+			}
+		}
+		
+		return result;
 	}
 
 	// =========================================================================
@@ -62,7 +88,7 @@ public class GameController {
 	 */
 	public int generateUpDownAnswer(int min, int max) {
 		// TODO: min ~ max 범위의 랜덤 정수를 반환하세요.
-		return 0;
+		return (int)(Math.random() * (max - min + 1)) + min;
 	}
 
 	/**
@@ -79,7 +105,9 @@ public class GameController {
 	 */
 	public String checkUpDown(int answer, int guess) {
 		// TODO: answer와 guess를 비교해 "UP", "DOWN", "CORRECT" 중 하나를 반환하세요.
-		return null;
+		if (guess < answer) return "UP";
+		else if (guess > answer) return "DOWN";
+		else return "CORRECT";
 	}
 
 	// =========================================================================
@@ -98,7 +126,11 @@ public class GameController {
 	 */
 	public String getRandomHangmanWord() {
 		// TODO: 영단어 목록 중 하나를 랜덤으로 선택하여 대문자 문자열로 반환하세요.
-		return null;
+		String[] words = {"JAVA", "CONSOLE", "PROGRAM", "COMPUTER", "KEYBOARD", "DEVELOPER"};
+		
+		int pick = (int)(Math.random() * words.length);
+		
+		return words[pick];
 	}
 
 	/**
@@ -114,7 +146,9 @@ public class GameController {
 	 */
 	public char[] createHangmanBoard(String answer) {
 		// TODO: answer 길이만큼 '_'로 채운 char 배열을 반환하세요.
-		return null;
+		char[] showAnswer = new char[answer.length()];
+		Arrays.fill(showAnswer, '_');
+		return showAnswer;
 	}
 
 	/**
@@ -132,7 +166,12 @@ public class GameController {
 	 */
 	public boolean checkHangmanLetter(String answer, char[] board, char letter) {
 		// TODO: answer에 letter가 있으면 board를 갱신하고 true, 없으면 false를 반환하세요.
-		return false;
+		int idx = answer.indexOf(letter);
+		
+		if (idx == -1) return false;
+		
+		board[idx] = letter;
+		return true;
 	}
 
 	/**
@@ -147,7 +186,7 @@ public class GameController {
 	 */
 	public boolean isHangmanClear(char[] board) {
 		// TODO: board에 '_'가 남아있지 않으면 true, 남아있으면 false를 반환하세요.
-		return false;
+		return new String(board).indexOf("_") == -1;
 	}
 
 	// =========================================================================
@@ -167,7 +206,11 @@ public class GameController {
 	 */
 	public int getComputerBR31Count(int currentNumber) {
 		// TODO: 컴퓨터가 부를 숫자 개수(1 ~ 3)를 결정하여 반환하세요.
-		return 0;
+		if (currentNumber >= 28 && currentNumber < 30) {
+			return (30 - currentNumber) % 4;
+		}
+		
+		return (int)(Math.random() * 3) + 1;
 	}
 
 	/**
@@ -181,7 +224,7 @@ public class GameController {
 	 */
 	public boolean isBR31GameOver(int currentNumber) {
 		// TODO: currentNumber가 31 이상인지 여부를 반환하세요.
-		return false;
+		return currentNumber >= 31;
 	}
 
 	// =========================================================================
@@ -199,7 +242,10 @@ public class GameController {
 	 */
 	public String getRandomMonsterName() {
 		// TODO: 등장할 몬스터 이름을 랜덤으로 반환하세요.
-		return null;
+		String[] monsters = {"슬라임", "고블린", "오크", "드래곤"};
+		int idx = (int)(Math.random() * monsters.length);
+		
+		return monsters[idx];
 	}
 
 	/**
@@ -214,7 +260,18 @@ public class GameController {
 	 */
 	public int getMonsterMaxHp(String monsterName) {
 		// TODO: 몬스터 이름에 맞는 최대 HP를 반환하세요.
-		return 0;
+		Map<String, Integer> monsters = new HashMap<>();
+		
+		monsters.put("슬라임", 50);
+		monsters.put("고블린", 80);
+		monsters.put("오크", 120);
+		monsters.put("드래곤", 200);
+		
+		int defaultHp = 60;
+		Integer hp = monsters.get(monsterName);
+		
+		
+		return hp == null ? defaultHp : hp;
 	}
 
 	/**
@@ -229,7 +286,17 @@ public class GameController {
 	 */
 	public int getMonsterAttack(String monsterName) {
 		// TODO: 몬스터 이름에 맞는 공격력을 반환하세요.
-		return 0;
+		Map<String, Integer> monsters = new HashMap<>();
+		
+		monsters.put("슬라임", 10);
+		monsters.put("고블린", 15);
+		monsters.put("오크", 22);
+		monsters.put("드래곤", 30);
+		
+		int defaultAttack = 12;
+		Integer attack = monsters.get(monsterName);
+		
+		return attack == null ? defaultAttack : attack;
 	}
 
 	/**
@@ -246,7 +313,16 @@ public class GameController {
 	 */
 	public int calculatePlayerDamage(int baseAttack) {
 		// TODO: 플레이어의 실제 공격 데미지를 계산하여 반환하세요.
-		return 0;
+		int min = baseAttack - 5;
+		int max = baseAttack + 5;
+		
+		int randomDamage = (int)(Math.random() * (max - min + 1)) + min;
+		
+		if (Math.random()  < 0.2) {
+			randomDamage *= 1.5;
+		}
+		
+		return randomDamage;
 	}
 
 	/**
@@ -263,7 +339,16 @@ public class GameController {
 	 */
 	public int calculateMonsterDamage(int monsterAttack, boolean isDefending) {
 		// TODO: 몬스터의 공격 데미지(방어 여부 반영)를 계산하여 반환하세요.
-		return 0;
+		int min = monsterAttack - 3;
+		int max = monsterAttack + 3;
+		
+		int damage = (int)(Math.random() * (max - min + 1)) + min;
+		
+		if (isDefending) {
+			damage /= 2;
+		}
+		
+		return damage;
 	}
 
 	/**
@@ -280,7 +365,7 @@ public class GameController {
 	 */
 	public int usePotion(int currentHp, int maxHp) {
 		// TODO: 체력을 회복(최대 maxHp까지)한 결과를 반환하세요.
-		return currentHp;
+		return Math.min(currentHp + 30, maxHp);
 	}
 
 	/**
@@ -294,7 +379,7 @@ public class GameController {
 	 */
 	public boolean tryEscape() {
 		// TODO: 확률에 따라 도망 성공 여부(true/false)를 반환하세요.
-		return false;
+		return Math.random() < 0.5;
 	}
 
 	// =========================================================================
@@ -313,7 +398,7 @@ public class GameController {
 	 */
 	public String[] getDrinkNames() {
 		// TODO: 판매할 음료 이름 배열을 반환하세요.
-		return null;
+		return new String[] {"콜라", "사이다", "오렌지주스", "아메리카노", "생수"};
 	}
 
 	/**
@@ -328,7 +413,7 @@ public class GameController {
 	 */
 	public int[] getDrinkPrices() {
 		// TODO: 음료별 가격 배열을 반환하세요.
-		return null;
+		return new int[] {1500, 1400, 1800, 2000, 1000};
 	}
 
 	/**
@@ -343,7 +428,7 @@ public class GameController {
 	 */
 	public int[] getDrinkStocks() {
 		// TODO: 음료별 초기 재고 배열을 반환하세요.
-		return null;
+		return new int[] {5, 5, 3, 4, 10};
 	}
 
 	/**
@@ -360,7 +445,8 @@ public class GameController {
 	 */
 	public int insertMoney(int currentBalance, int amount) {
 		// TODO: 유효한 금액인지 검사한 뒤 갱신된 잔액을 반환하세요.
-		return currentBalance;
+		if (amount <= 0 || amount % 100 != 0) return currentBalance;
+		return currentBalance + amount;
 	}
 
 	/**
@@ -381,7 +467,12 @@ public class GameController {
 	 */
 	public int buyDrink(int currentBalance, int[] prices, int[] stocks, int drinkIndex) {
 		// TODO: 인덱스/재고/잔액을 확인한 뒤 구매를 처리하고 결과를 반환하세요.
-		return -3;
+		if (drinkIndex < 0 || drinkIndex > prices.length - 1) return -3;
+		if (stocks[drinkIndex] <= 0) return -1;
+		if (currentBalance < prices[drinkIndex]) return -2;
+		
+		stocks[drinkIndex]--;
+		return currentBalance - prices[drinkIndex];
 	}
 
 	/**
@@ -400,7 +491,14 @@ public class GameController {
 	 */
 	public int[] calculateChange(int balance, int[] units) {
 		// TODO: 화폐 단위별 잔돈 개수를 계산하여 배열로 반환하세요.
-		return null;
+		int[] counts = new int[units.length];
+		
+		for (int i=0; balance > 0; i++) {
+			counts[i] = balance / units[i];
+			balance %= units[i]; 
+		}
+		
+		return counts;
 	}
 
 }

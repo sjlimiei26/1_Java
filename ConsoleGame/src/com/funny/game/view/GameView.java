@@ -91,7 +91,13 @@ public class GameView {
 	 */
 	
 	private void playNumberBaseball() {
-		showGameHeader("숫자 야구", "1~9 사이의 서로 다른 3자리 숫자를 맞혀보세요! (기회 9회)");
+		String description = """
+				1~9 사이의 서로 다른 3자리 숫자를 맞혀보세요! (기회 9회)
+				
+				- 같은 위치(인덱스)에 같은 숫자가 있으면 스트라이크 +1
+				- 다른 위치에 같은 숫자가 있으면 볼 +1
+				""";
+		showGameHeader("숫자 야구", description);
 		
 		int[] answer = controller.generateBaseballAnswer();
 		if (answer == null || answer.length != 3) {
